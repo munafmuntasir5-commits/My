@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junior Course Details - Titanium Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #0f172a; color: #f1f5f9; padding-bottom: 30px; }
+        .header { background: #1e293b; padding: 15px; display: flex; align-items: center; gap: 15px; }
+        .back-btn { color: #00f2fe; text-decoration: none; font-weight: bold; cursor: pointer; }
+        .container { max-width: 480px; margin: 0 auto; padding: 15px; }
+        .banner { width: 100%; height: 150px; background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500') center/cover; border-radius: 16px; margin-bottom: 20px; }
+        .title { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+        .price { font-size: 22px; color: #00f2fe; font-weight: bold; margin-bottom: 20px; }
+        .syllabus { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 25px; }
+        .syllabus h3 { margin-bottom: 10px; color: #94a3b8; }
+        .syllabus li { margin-left: 20px; margin-bottom: 5px; font-size: 14px; }
+        .pay-box { background: #1e293b; padding: 20px; border-radius: 16px; border: 1px solid #00f2fe; }
+        .pay-box h3 { margin-bottom: 15px; text-align: center; }
+        input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: none; background: #0f172a; color: white; }
+        .submit-btn { width: 100%; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #0f172a; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="back-btn" onclick="window.location.href='index.html'">⬅ হোমপেজ</div>
+        <div style="font-weight: bold;">কোর্স বিবরণী</div>
+    </div>
+    <div class="container">
+        <div class="banner"></div>
+        <h1 class="title">Junior Science Foundation Course</h1>
+        <div class="price">৮০০ Tk</div>
+        <div class="syllabus">
+            <h3>📖 কোর্সের সিলেবাস:</h3>
+            <ul>
+                <li>বেসিক গণিত ও জ্যামিতির ভয় দূরীকরণ</li>
+                <li>দৈনন্দিন বিজ্ঞান ও মজার এক্সপেরিমেন্ট</li>
+                <li>সাপ্তাহিক প্রবলেম সলভিং লাইভ ক্লাস</li>
+            </ul>
+        </div>
+        <div class="pay-box">
+            <h3>💳 পেমেন্ট করে ভর্তি হও</h3>
+            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px; text-align: center;">বিকাশ/নগদ মার্চেন্ট: ০১৭XXXXXXXX</p>
+            <input type="text" placeholder="তোমার নাম">
+            <input type="text" placeholder="বিকাশ/নগদ ট্রানজেকশন ID (TxID)">
+            <button class="submit-btn" onclick="window.location.href='inside-course.html'">ভর্তি নিশ্চিত করো</button>
+        </div>
+    </div>
+</body>
+</html>

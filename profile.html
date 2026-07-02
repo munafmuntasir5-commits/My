@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Notices - Titanium Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #0f172a; color: #f1f5f9; padding-bottom: 30px; }
+        .header { background: #1e293b; padding: 15px; display: flex; align-items: center; justify-content: space-between; }
+        .back-btn { color: #00f2fe; text-decoration: none; font-weight: bold; cursor: pointer; }
+        .container { max-width: 480px; margin: 0 auto; padding: 15px; }
+        .profile-card { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 20px; display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .avatar { width: 70px; height: 70px; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #0f172a; font-weight: bold; }
+        .user-info h2 { font-size: 18px; font-weight: bold; color: #fff; }
+        .user-info p { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+        .progress-section { background: #1e293b; padding: 15px; border-radius: 16px; margin-bottom: 25px; }
+        .progress-title { font-size: 13px; font-weight: bold; color: #cbd5e1; display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .bar-container { width: 100%; height: 8px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 45%; height: 100%; background: linear-gradient(to right, #00f2fe, #4facfe); }
+        .section-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #94a3b8; border-left: 4px solid #ff4757; padding-left: 8px; }
+        .notice-card { background: #1e293b; border-radius: 16px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .notice-tag { background: rgba(255, 71, 87, 0.1); color: #ff4757; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+        .notice-time { font-size: 11px; color: #64748b; float: right; margin-top: 4px; }
+        .notice-card h3 { font-size: 15px; font-weight: bold; color: #fff; margin-bottom: 6px; }
+        .notice-card p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="back-btn" onclick="window.location.href='index.html'">⬅ হোমপেজ</div>
+        <div style="font-weight: bold;">আমার প্রোফাইল</div>
+        <div></div>
+    </div>
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar">S</div>
+            <div class="user-info">
+                <h2>সাকিব আহমেদ</h2>
+                <p>শ্রেণী: HSC (ব্যাচ ২০২৬)</p>
+                <p>আইডি: TA-8890</p>
+            </div>
+        </div>
+        <div class="progress-section">
+            <div class="progress-title"><span>HSC Physics Cycle 1</span><span style="color: #00f2fe;">৪৫% সম্পন্ন</span></div>
+            <div class="bar-container"><div class="bar-fill"></div></div>
+        </div>
+        <div class="section-title">অ্যাকাডেমি নোটিশ বোর্ড</div>
+        <div class="notice-card">
+            <span class="notice-tag">গুরুত্বপূর্ণ</span><span class="notice-time">২ ঘণ্টা আগে</span>
+            <h3>আজকের ফিজিক্স লাইভ ক্লাস স্থগিত</h3>
+            <p>অনিবার্য কারণবশত আজ রাত ৮টার ভেক্টর ক্লাসটি অনুষ্ঠিত হবে না।</p>
+        </div>
+    </div>
+</body>
+</html>

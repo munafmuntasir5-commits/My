@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture PDF Library - Titanium Academy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #0f172a; color: #f1f5f9; padding-bottom: 30px; }
+        .header { background: #1e293b; padding: 15px; display: flex; align-items: center; gap: 15px; }
+        .back-btn { color: #00f2fe; text-decoration: none; font-weight: bold; cursor: pointer; }
+        .container { max-width: 480px; margin: 0 auto; padding: 15px; }
+        .section-title { font-size: 16px; font-weight: bold; margin: 15px 0 10px 0; color: #94a3b8; }
+        .pdf-card { background: #1e293b; border-radius: 16px; padding: 15px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 12px; }
+        .pdf-icon-box { width: 45px; height: 45px; background: rgba(255, 71, 87, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .pdf-icon-box img { width: 24px; height: 24px; }
+        .pdf-details { flex: 1; margin-left: 15px; }
+        .pdf-details h4 { font-size: 14px; font-weight: bold; color: #fff; }
+        .pdf-details p { font-size: 12px; color: #64748b; margin-top: 2px; }
+        .download-icon-btn { background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.1); color: #00f2fe; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="back-btn" onclick="window.location.href='index.html'">⬅ হোমপেজ</div>
+        <div style="font-weight: bold;">লেকচার PDF লাইব্রেরি</div>
+    </div>
+    <div class="container">
+        <div class="section-title">SSC & HSC Materials</div>
+        <div class="pdf-card">
+            <div class="pdf-icon-box"><img src="https://cdn-icons-png.flaticon.com/512/3379/3379907.png" alt="PDF"></div>
+            <div class="pdf-details">
+                <h4>HSC Physics সব সূত্রের হ্যান্ডনোট</h4>
+                <p>সাইট: ৩.২ MB • PDF</p>
+            </div>
+            <a href="#" class="download-icon-btn" onclick="alert('ডাউনলোড শুরু হচ্ছে...')">⬇</a>
+        </div>
+    </div>
+    <div class="pdf-card">
+    <div class="pdf-icon-box"><img src="https://cdn-icons-png.flaticon.com/512/3379/3379907.png" alt="PDF"></div>
+    <div class="pdf-details">
+        <h4>আপনার পিডিএফ এর নাম</h4>
+        <p>সাইজ: ২.৫ MB • PDF</p>
+    </div>
+    <a href="https://drive.google.com/file/d/your-file-id/view" class="download-icon-btn" target="_blank">⬇</a>
+</div>
+<script>
+    window.onload = function() {
+        let savedPdf = localStorage.getItem('newPdf');
+        if (savedPdf) {
+            let pdf = JSON.parse(savedPdf);
+            
+            let container = document.querySelector('.container');
+            let newPdfCard = document.createElement('div');
+            newPdfCard.className = 'pdf-card';
+            newPdfCard.innerHTML = `
+                <div class="pdf-icon-box"><img src="https://cdn-icons-png.flaticon.com/512/3379/3379907.png"></div>
+                <div class="pdf-details">
+                    <h4>${pdf.name}</h4>
+                    <p>পিডিএফ ফাইল</p>
+                </div>
+                <a href="${pdf.link}" target="_blank" class="download-icon-btn">⬇</a>
+            `;
+            container.appendChild(newPdfCard);
+        }
+    };
+</script>
+
+</body>
+</html>

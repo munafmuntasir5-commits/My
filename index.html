@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanium Academy - School & College LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .navbar {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* আধুনিক পিরিওডিক টেবিল স্টাইল লোগো কন্টেইনার */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .periodic-logo {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px solid #00f2fe;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: all 0.3s;
+        }
+        .periodic-logo:hover {
+            transform: rotate(5px) scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.6);
+            border-color: #4facfe;
+        }
+
+        .atomic-number {
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            font-size: 8px;
+            font-weight: 800;
+            color: #94a3b8;
+        }
+
+        .element-symbol {
+            font-size: 18px;
+            font-weight: 900;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-top: 4px;
+        }
+
+        .atomic-weight {
+            font-size: 7px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 1px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+        .logo-text span {
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #0f172a;
+            padding: 8px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .grid-box {
+            background: #1e293b;
+            padding: 20px 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .grid-box:active {
+            transform: scale(0.95);
+        }
+
+        .grid-box img {
+            width: 45px;
+            height: 45px;
+            margin-bottom: 10px;
+        }
+
+        .grid-box p {
+            font-size: 14px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #f8fafc;
+            font-weight: 800;
+            margin-bottom: 15px;
+            padding-left: 5px;
+            border-left: 4px solid #00f2fe;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            background: #1e293b;
+            color: #94a3b8;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #0f172a;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .course-card {
+            background: #1e293b;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .course-banner {
+            background: linear-gradient(to bottom, rgba(15,23,42,0.2), #1e293b), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500') center/cover;
+            height: 130px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #00f2fe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .course-info {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(155, 89, 182, 0.05));
+        }
+
+        .course-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .course-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 15px;
+        }
+
+        .price-tag {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .price-tag b {
+            color: #00f2fe;
+            font-size: 18px;
+            margin-left: 4px;
+        }
+
+        .details-btn {
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-container" onclick="window.location.reload()">
+            <div class="periodic-logo">
+                <span class="atomic-number">22</span>
+                <span class="element-symbol">Ti</span>
+                <span class="atomic-weight">47.88</span>
+            </div>
+            <div class="logo-text">Titanium <span>Academy</span></div>
+        </div>
+        <a href="profile.html" class="login-btn">প্রোফাইল</a>
+    </div>
+
+    <div class="container">
+
+        <div class="grid-container">
+            <div class="grid-box" onclick="document.querySelector('.section-title').scrollIntoView({behavior: 'smooth'})">
+                <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Paid">
+                <p>পেইড কোর্স</p>
+            </div>
+            <div class="grid-box" onclick="window.location.href='free-classes.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3024/3024608.png" alt="Free">
+                <p>ফ্রি ক্লাস</p>
+            </div>
+            <div class="grid-box" onclick="window.location.href='inside-course.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3000/3000216.png" alt="Live">
+                <p>লাইভ ক্লাস</p>
+            </div>
+            <div class="grid-box" onclick="window.location.href='pdf-library.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3379/3379907.png" alt="PDF">
+                <p>লেকচার PDF</p>
+            </div>
+        </div>
+
+        <div class="section-title">আমাদের কোর্সসমূহ</div>
+        
+        <div class="tabs-container">
+            <div class="tab active" onclick="filterCourses('all', this)">সব কোর্স</div>
+            <div class="tab" onclick="filterCourses('class5-8', this)">Class 5 - 8</div>
+            <div class="tab" onclick="filterCourses('class9-10', this)">Class 9 - 10</div>
+            <div class="tab" onclick="filterCourses('hsc', this)">HSC Academic</div>
+        </div>
+
+        <div class="course-card" data-category="class5-8">
+            <div class="course-banner" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500');">
+                <div class="badge-tag">Class 5-8 Junior</div>
+            </div>
+            <div class="course-info">
+                <div class="course-title">Junior Science Foundation Course</div>
+                <div class="course-desc">বিজ্ঞান ও গণিতের বেসিক স্ট্রং করার সম্পূর্ণ অনলাইন ব্যাচ।</div>
+                <div class="card-bottom">
+                    <div class="price-tag">ফি: <b>৮০০ Tk</b></div>
+                    <button class="details-btn" onclick="window.location.href='details-juniors.html'">বিস্তারিত</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card" data-category="class9-10">
+            <div class="course-banner" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500');">
+                <div class="badge-tag">Class 9-10 SSC</div>
+            </div>
+            <div class="course-info">
+                <div class="course-title">SSC Physics & Math Full Syllabus</div>
+                <div class="course-desc">পদার্থবিজ্ঞান এবং উচ্চতর গণিতের চ্যাপ্টারভিত্তিক লাইভ ক্লাস ও পরীক্ষা।</div>
+                <div class="card-bottom">
+                    <div class="price-tag">ফি: <b>১২০০ Tk</b></div>
+                    <button class="details-btn" onclick="window.location.href='details-ssc.html'">বিস্তারিত</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card" data-category="hsc">
+            <div class="course-banner" style="background-image: url('
